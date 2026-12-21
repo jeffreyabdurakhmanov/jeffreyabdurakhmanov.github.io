@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/site';
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+---
+<Base title={p.title} description={p.summary}>
+  <section class="top">
+    <p><a href="/#projects">Back to projects</a></p>
+    <h1>{p.title}</h1>
+    <p class="muted when">{p.date}</p>
+    <p class="lead">{p.summary}</p>
+  </section>
+  <section>
+    <h2>What I did</h2>
+    <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
+    {/* Add photos, schematics, plots, or a demo video here as <img> tags from /public. */}
+  </section>
+  {p.tools.length > 0 && (
+    <section>
+      <h2>Tools</h2>
+      <p>{p.tools.join(', ')}</p>
+    </section>
+  )}
+</Base>
+
+<style>
+  .top { margin-top: 3rem; }
+  .top h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin-top: 1.5rem; }
+  .when { margin-top: 0.5rem; }
+  .lead { font-family: var(--serif); font-size: 1.25rem; margin-top: 1rem; }
+</style>

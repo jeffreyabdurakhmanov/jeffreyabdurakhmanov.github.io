@@ -1,0 +1,72 @@
+---
+import { site } from '../data/site';
+const { title, description = site.tagline } = Astro.props;
+const full = title === site.name ? title : `${title} | ${site.name}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home" href="/">{site.name}</a>
+      <nav aria-label="Main">
+        <a href="/#projects">Projects</a>
+        <a href="/#experience">Experience</a>
+        <a href="/resume.pdf">Resume</a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer class="foot">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      <a href={site.linkedin}>LinkedIn</a>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #f2f5f7; --ink: #14213d; --muted: #4d5b75; --line: #c4cfdb; --accent: #1f4fd8; --grid: #e2e9ef;
+    --serif: 'Newsreader', Georgia, serif; --sans: 'Public Sans', system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f1722; --ink: #e6ecf5; --muted: #9aa9bf; --line: #2a3a50; --accent: #86a8ff; --grid: #162131; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; color: var(--ink); font: 400 1rem/1.6 var(--sans);
+    background-color: var(--bg);
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .bar, main, .foot { max-width: 44rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+  .bar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-top: 1.5rem; }
+  .bar nav { display: flex; gap: 1.25rem; }
+  .bar a { color: var(--ink); text-decoration: none; }
+  .bar nav a { color: var(--muted); }
+  .bar a:hover { color: var(--accent); }
+  .home { font-family: var(--serif); font-weight: 600; font-size: 1.125rem; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; }
+  h1 { font-size: clamp(2.5rem, 8vw, 3.75rem); letter-spacing: -0.02em; }
+  h2 { font-size: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); margin-bottom: 1.25rem; }
+  section { margin-top: 4rem; }
+  p { margin: 0; max-width: 62ch; }
+  ul { margin: 0; padding-left: 1.1rem; max-width: 66ch; }
+  li + li { margin-top: 0.6rem; }
+  .muted { color: var(--muted); }
+  .foot { display: flex; gap: 1.5rem; padding-top: 5rem; padding-bottom: 3rem; }
+</style>
