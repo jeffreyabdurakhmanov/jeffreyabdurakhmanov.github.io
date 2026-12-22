@@ -21,6 +21,7 @@ const full = title === site.name ? title : `${title} | ${site.name}`;
     <header class="bar">
       <a class="home" href="/">{site.name}</a>
       <nav aria-label="Main">
+        <a href="/#about">About</a>
         <a href="/#projects">Projects</a>
         <a href="/#experience">Experience</a>
         <a href="/resume.pdf">Resume</a>
@@ -36,11 +37,8 @@ const full = title === site.name ? title : `${title} | ${site.name}`;
 
 <style is:global>
   :root {
-    --bg: #f2f5f7; --ink: #14213d; --muted: #4d5b75; --line: #c4cfdb; --accent: #1f4fd8; --grid: #e2e9ef;
+    --bg: #fff; --ink: #202124; --muted: #50545a; --line: #dadce0; --accent: #174ea6;
     --serif: 'Newsreader', Georgia, serif; --sans: 'Public Sans', system-ui, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1722; --ink: #e6ecf5; --muted: #9aa9bf; --line: #2a3a50; --accent: #86a8ff; --grid: #162131; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -48,8 +46,6 @@ const full = title === site.name ? title : `${title} | ${site.name}`;
   body {
     margin: 0; color: var(--ink); font: 400 1rem/1.6 var(--sans);
     background-color: var(--bg);
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 24px 24px;
   }
   a { color: var(--accent); text-underline-offset: 3px; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

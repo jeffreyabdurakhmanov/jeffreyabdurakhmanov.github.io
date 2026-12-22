@@ -3,33 +3,85 @@ import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/site';
 
 export function getStaticPaths() {
-  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { p, prev: projects[i - 1], next: projects[i + 1] },
+  }));
 }
-const { p } = Astro.props;
+const { p, prev, next } = Astro.props;
 ---
 <Base title={p.title} description={p.summary}>
-  <section class="top">
-    <p><a href="/#projects">Back to projects</a></p>
-    <h1>{p.title}</h1>
-    <p class="muted when">{p.date}</p>
-    <p class="lead">{p.summary}</p>
-  </section>
-  <section>
-    <h2>What I did</h2>
-    <ul>{p.bullets.map((b) => <li>{b}</li>)}</ul>
-    {/* Add photos, schematics, plots, or a demo video here as <img> tags from /public. */}
-  </section>
-  {p.tools.length > 0 && (
-    <section>
-      <h2>Tools</h2>
-      <p>{p.tools.join(', ')}</p>
-    </section>
-  )}
+  <article>
+    <header class="top">
+      <a href="/#projects">Back to projects</a>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <p class="muted when">{p.date}</p>
+      <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+      {p.hero && <img class="pic" src={p.hero.src} alt={p.hero.alt} />}
+      {p.video && (
+        <video class="pic vid" controls playsinline preload="metadata" poster={p.video.poster}>
+          <source src={p.video.src} type="video/mp4" />
+        </video>
+      )}
+    </header>
+
+    <section><h2>Overview</h2><p>{p.overview}</p></section>
+    <section><h2>What I built</h2><ul>{p.built.map((b) => <li>{b}</li>)}</ul></section>
+    {p.technical && <section><h2>Technical details</h2><p>{p.technical}</p></section>}
+    <section><h2>My role</h2><p>{p.role}</p></section>
+
+    {p.process && p.process.length > 0 && (
+      <section>
+        <h2>Process</h2>
+        <ol class="steps">
+          {p.process.map((s) => (
+            <li>
+              <div>
+                <h3>{s.title}</h3>
+                <ul>{s.bullets.map((b) => <li>{b}</li>)}</ul>
+              </div>
+              {s.image && <img class="pic" src={s.image.src} alt={s.image.alt} />}
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {p.results && p.results.length > 0 && (
+      <section><h2>Results</h2><ul>{p.results.map((r) => <li>{r}</li>)}</ul></section>
+    )}
+    {p.tools && <section><h2>Tools and skills</h2><p>{p.tools}</p></section>}
+
+    {p.gallery && p.gallery.length > 0 && (
+      <section>
+        <h2>Gallery</h2>
+        <div class="gallery">{p.gallery.map((g) => <img class="pic" src={g.src} alt={g.alt} />)}</div>
+      </section>
+    )}
+  </article>
+
+  <nav class="pager" aria-label="Other projects">
+    {prev ? <a href={`/projects/${prev.slug}`}>Previous: {prev.title}</a> : <span />}
+    {next ? <a href={`/projects/${next.slug}`}>Next: {next.title}</a> : <span />}
+  </nav>
 </Base>
 
 <style>
   .top { margin-top: 3rem; }
   .top h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin-top: 1.5rem; }
+  .lead { font-family: var(--serif); font-size: 1.25rem; margin-top: 0.75rem; }
   .when { margin-top: 0.5rem; }
-  .lead { font-family: var(--serif); font-size: 1.25rem; margin-top: 1rem; }
+  .tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .tags li { margin: 0; border: 1px solid var(--line); padding: 0.1rem 0.6rem; font-size: 0.875rem; color: var(--muted); }
+  .pic { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .top .pic { margin-top: 2rem; }
+  .top .vid { width: auto; max-width: 100%; max-height: 36rem; background: #000; }
+  .steps { list-style: decimal; padding-left: 1.5rem; max-width: none; }
+  .steps > li { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+  .steps > li:first-child { margin-top: 0; }
+  .steps h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  @media (max-width: 34rem) { .steps > li { grid-template-columns: 1fr; } }
 </style>
